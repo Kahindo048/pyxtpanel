@@ -18,6 +18,9 @@ All notable changes are recorded here. The project follows [Semantic Versioning]
 - An unknown figure kind is reported with the keys `plot.unknown_kind` and `plot.unknown_kind_install` (it was `registry.unknown`); it is still a `SpecificationError` that lists the available kinds.
 - The docstrings of the message and signature helpers (`_i18n`, `_signature`) are complete, since they are now public through `pyxtpanel.extend`.
 
+### Fixed
+- `tools/snapshot_api.py` recorded the array aliases of `pyxtpanel.extend` (`FloatArray`, `IntArray`, `BoolArray`) as classes on Python 3.10, where `inspect.isclass` is true for a generic alias such as `npt.NDArray[np.float64]` (fixed in Python 3.11), so the API snapshot test failed on every 3.10 job of the CI; generic aliases are now recognised by their origin first.
+
 ## [0.0.2] - 2026-11-18
 
 ### Added

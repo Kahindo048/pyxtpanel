@@ -14,6 +14,7 @@ import dataclasses
 import inspect
 import json
 import sys
+import typing
 from functools import cached_property
 from pathlib import Path
 
@@ -42,7 +43,9 @@ def _extend() -> dict[str, str]:
         value = getattr(extend, name)
         if inspect.isfunction(value):
             surface[name] = str(inspect.signature(value))
-        elif inspect.isclass(value) and name != "Lang":
+        # a generic alias (npt.NDArray[np.float64]) is not a class, but inspect.isclass says it
+        # is on Python 3.10 (fixed in 3.11): look at its origin first
+        elif typing.get_origin(value) is None and inspect.isclass(value) and name != "Lang":
             surface[name] = "class"
         elif isinstance(value, int | tuple):
             surface[name] = repr(value)
