@@ -78,16 +78,16 @@ jobs:
           cache-dependency-path: pyproject.toml
       - name: Install (latest releases, with the plot extra)
         if: matrix.deps == 'latest'
-        run: pip install -e ".[plot]" pytest hypothesis pytest-cov
+        run: pip install -e ".[plot]" pytest hypothesis pytest-cov pyyaml
       - name: Install (pandas 2.x)
         if: matrix.deps == 'pandas2'
-        run: pip install -e ".[plot]" "pandas<3" pytest hypothesis
+        run: pip install -e ".[plot]" "pandas<3" pytest hypothesis pyyaml
       - name: Install (with linearmodels)
         if: matrix.deps == 'linearmodels'
-        run: pip install -e ".[plot]" pytest hypothesis linearmodels
+        run: pip install -e ".[plot]" pytest hypothesis linearmodels pyyaml
       - name: Install (minimum versions, no matplotlib)
         if: matrix.deps == 'minimum'
-        run: pip install -e . "numpy==1.24.*" "pandas==2.0.*" "scipy==1.10.*" pytest hypothesis
+        run: pip install -e . "numpy==1.24.*" "pandas==2.0.*" "scipy==1.10.*" pytest hypothesis pyyaml
       - name: Versions
         run: python -c "import numpy, pandas, scipy; print('numpy', numpy.__version__, 'pandas', pandas.__version__, 'scipy', scipy.__version__)"
       - name: Tests with coverage (lines and branches, at least 90 %)

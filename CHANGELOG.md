@@ -4,8 +4,13 @@ All notable changes are recorded here. The project follows [Semantic Versioning]
 
 ## [Unreleased]
 
+## [0.0.4] - 2026-12-04
+
 ### Changed
 - `level_shifts` computes the units with the same number of observed values together, as the rows of one matrix, instead of looping over the units: 0.4 s instead of about 35 s on 100 000 units x 10 periods (`pyxtviz` draws its figure `level_shifts` on a million rows in less than 30 s). The results are unchanged: equal to the last digit to those of 0.0.3 on 300 random panels with holes and missing values (windows 1 to 4) and on the million rows.
+
+### Fixed
+- Release: the version is now 0.0.4 in `_version.py` and `CITATION.cff` too (only `pyproject.toml` had been changed). The release workflow checks the three files and says which tag to push when the tag is not the version; the CI installs PyYAML, so the test of the release files (versions, matrix, workflows) is no longer skipped.
 
 ## [0.0.3] - 2026-12-04
 
