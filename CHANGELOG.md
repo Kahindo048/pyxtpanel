@@ -4,6 +4,8 @@ All notable changes are recorded here. The project follows [Semantic Versioning]
 
 ## [Unreleased]
 
+## [0.0.3] - 2026-12-04
+
 ### Added
 - **Extension contract for companion packages** (`pyxtviz` first): everything is additive, `CONTRACT_VERSION` stays at 1 and the array layout is unchanged.
   - `pyxtpanel.extend` (`EXTEND_VERSION = 1`): `Registry`, `register_messages`, `message`, `message_keys`, `has_language`, `message_fields`, `call_reason`, `call_arguments`, the types `Lang`, `LANGUAGES`, `FloatArray`, `IntArray`, `BoolArray`, and the protocol `ExtendedPanelLike` (`PanelLike` plus `calendar` and `term_arrays`; `PanelLike` itself is not widened). Each name is the same object as the internal one, so a companion never imports a private module. Importing it does not import matplotlib.
