@@ -311,40 +311,46 @@ def level_shifts(
     index = panel.index
     x = sorted_columns(panel, [variable])[:, 0]
     n_units = index.n_units
-    n_obs = np.zeros(n_units, dtype=np.int64)
+    # the observed values of each unit, in the order of time, the units one after the other
+    observed = ~np.isnan(x)
+    unit_of_row = np.repeat(np.arange(n_units), np.diff(index.offsets))
+    values, ranks = x[observed], np.asarray(index.rank)[observed]
+    n_obs = np.bincount(unit_of_row[observed], minlength=n_units).astype(np.int64)
+    starts = np.concatenate(([0], np.cumsum(n_obs)[:-1])).astype(np.int64)
     scale = np.full(n_units, np.nan)
     best_shift = np.full(n_units, np.nan)
     best_rank = np.full(n_units, -1, dtype=np.int64)
     ss = np.zeros(n_units)
-    candidates: dict[int, tuple[np.ndarray, np.ndarray]] = {}
-    for unit in range(n_units):
-        lo, hi = index.offsets[unit], index.offsets[unit + 1]
-        keep = ~np.isnan(x[lo:hi])
-        v, ranks = x[lo:hi][keep], index.rank[lo:hi][keep]
-        n_obs[unit] = v.size
-        if v.size:
-            ss[unit] = float(np.sum((v - v.mean()) ** 2))
-        if v.size < 2 * window or v.size < 2:
+    # The units with the same number of observed values are the rows of one matrix, computed
+    # together: a loop over the units took 35 s on 100 000 units (one per distinct length now).
+    blocks: list[tuple[np.ndarray, np.ndarray, np.ndarray]] = []
+    for size in np.unique(n_obs[n_obs > 0]).tolist():
+        units = np.flatnonzero(n_obs == size)
+        at = starts[units, None] + np.arange(size)
+        block = values[at]
+        ss[units] = np.sum((block - block.mean(axis=1, keepdims=True)) ** 2, axis=1)
+        if size < 2 * window or size < 2:
             continue
-        jumps = np.diff(v)
-        spread = _MAD_TO_SD * float(np.median(np.abs(jumps - np.median(jumps))))
-        scale[unit] = spread
-        medians = np.median(sliding_window_view(v, window), axis=1)
-        shift = medians[window:] - medians[: v.size - 2 * window + 1]
-        candidates[unit] = (shift, ranks[window : v.size - window + 1])
+        jumps = np.diff(block, axis=1)
+        centre = np.median(jumps, axis=1, keepdims=True)
+        scale[units] = _MAD_TO_SD * np.median(np.abs(jumps - centre), axis=1)
+        medians = np.median(sliding_window_view(block, window, axis=1), axis=2)
+        shift = medians[:, window:] - medians[:, : size - 2 * window + 1]
+        # candidate positions are those with a full window on each side
+        blocks.append((units, shift, ranks[at][:, window : size - window + 1]))
     positive = scale[scale > 0]
     fallback = float(np.median(positive)) if positive.size else np.nan
     score = np.full(n_units, np.nan)
-    for unit, (shift, ranks) in candidates.items():
-        used = scale[unit] if scale[unit] > 0 else fallback
-        if not used > 0:
-            continue
-        # candidate positions are those with a full window on each side
-        ratio = shift / used
-        pick = int(np.argmax(np.abs(ratio)))
-        score[unit] = abs(ratio[pick])
-        best_shift[unit] = shift[pick]
-        best_rank[unit] = ranks[pick]
+    for units, shift, candidates in blocks:
+        used = np.where(scale[units] > 0, scale[units], fallback)
+        usable = used > 0
+        rows = np.flatnonzero(usable)
+        ratio = shift[rows] / used[rows, None]
+        pick = np.argmax(np.abs(ratio), axis=1)
+        chosen = units[rows]
+        score[chosen] = np.abs(ratio[np.arange(rows.size), pick])
+        best_shift[chosen] = shift[rows, pick]
+        best_rank[chosen] = candidates[rows, pick]
     scored = ~np.isnan(score)
     total = ss.sum()
     share = ss / total if total > 0 else np.zeros(n_units)
