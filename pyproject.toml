@@ -33,7 +33,7 @@ classifiers = [
 ]
 
 [project.optional-dependencies]
-plot = ["matplotlib>=3.7"]
+plot = ["matplotlib>=3.7", "pyxtviz>=0.0.1"]
 dev = [
     "pytest>=8.0",
     "pytest-benchmark>=4.0",
@@ -120,7 +120,11 @@ markers = [
     "golden: compares to frozen Stata reference results",
     "bench: speed and import-time guards (left out of the default run: pytest -m bench)",
 ]
-filterwarnings = ["error::DeprecationWarning:pyxtpanel.*"]
+filterwarnings = [
+    "error::DeprecationWarning:pyxtpanel.*",
+    # the deprecated figures that moved to pyxtviz (B.1.5): the tests of the old code call them
+    "ignore:(the|la) figure .* pyxtpanel.plot:DeprecationWarning",
+]
 
 # ---------------------------------------------------------------- coverage
 [tool.coverage.run]

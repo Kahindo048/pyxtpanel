@@ -120,6 +120,39 @@ def plugin_names() -> list[str]:
     return sorted(found)
 
 
+def find_from(supplier: str, kind: str) -> Callable[..., Any] | None:
+    """Return the function drawing ``kind`` from the plugin named ``supplier``, else ``None``.
+
+    Unlike :func:`find_kind` this never raises: a plugin that cannot be loaded, or that does not
+    supply the kind, gives ``None``, so that the caller falls back on what it has.
+
+    Parameters
+    ----------
+    supplier
+        Name of the entry point (``"pyxtviz"``).
+    kind
+        Name of the figure kind (case does not matter).
+
+    Returns
+    -------
+    callable or None
+        The function, or ``None`` when that plugin is absent, broken or does not supply the kind.
+    """
+    wanted = str(kind).lower()
+    for entry in _entries():
+        if entry.name != supplier:
+            continue
+        try:
+            source = entry.load()
+            if wanted not in {str(name).lower() for name in source.names()}:
+                return None
+            draw = source.get(wanted)
+        except Exception:  # noqa: BLE001 - any failure of a third-party plugin
+            return None
+        return draw if callable(draw) else None
+    return None
+
+
 def find_kind(kind: str, lang: Lang | None = None) -> Callable[..., Any] | None:
     """Return the function drawing ``kind`` from the first plugin that supplies it.
 

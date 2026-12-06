@@ -12,7 +12,7 @@ holds panel data in pandas.
 
 ```text
 pip install pyxtpanel            # numpy, pandas, scipy
-pip install "pyxtpanel[plot]"    # adds matplotlib for the figures
+pip install "pyxtpanel[plot]"    # adds matplotlib and pyxtviz for the figures
 ```
 
 Python 3.10 or later. Alpha (0.x): the API may change until 1.0.
