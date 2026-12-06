@@ -29,3 +29,8 @@ desktop.ini
 # documentation générée depuis docs/documentation.md (python -m tools.doc --pdf)
 docs/documentation.tex
 docs/documentation.pdf
+
+# internal working files (not published): reference versions, notes of the developer
+/interne/
+# instructions of the development assistant
+/CLAUDE.md

@@ -4,6 +4,15 @@ All notable changes are recorded here. The project follows [Semantic Versioning]
 
 ## [Unreleased]
 
+## [0.0.5] - 2026-12-06
+
+### Changed
+- The extra `plot` also installs `pyxtviz` (`pyxtviz>=0.0.1`): the companion package that draws the figures (plan B.1.4).
+- The eight figures of `pyxtpanel.plot` (`lines`, `scatter`, `distribution`, `participation`, `transition`, `attrition`, `balance_cost`, `states`) are deprecated aliases of the figures of the same name in `pyxtviz` (plan B.1.5). Every call emits a `DeprecationWarning` (in the language of `lang=`, attributed to the caller's line). When `pyxtviz` is installed it draws the figure and the alias returns its `Figure`; otherwise the code of this package draws as before. The names, the arguments and the signatures are unchanged. They will be removed in a later release.
+
+### Added
+- CI job `pyxtviz`: `pyxtpanel` from the branch under test with `pyxtviz`, a figure drawn through `panel.plot` and `tests/cross` (plan B.1.6). The test matrix installs matplotlib on its own, so that it does not depend on `pyxtviz`.
+
 ## [0.0.4] - 2026-12-04
 
 ### Changed

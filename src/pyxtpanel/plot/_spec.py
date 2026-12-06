@@ -11,7 +11,7 @@ from pyxtpanel import _i18n, _signature
 from pyxtpanel._errors import SpecificationError
 from pyxtpanel._registry import Registry
 from pyxtpanel._types import Lang
-from pyxtpanel.plot import _plugins
+from pyxtpanel.plot import _migrated, _plugins
 
 if TYPE_CHECKING:
     from matplotlib.figure import Figure
@@ -64,9 +64,16 @@ def plot_kind(name: str, spec: PlotSpec) -> Callable[[F], F]:
     Returns
     -------
     callable
-        The decorator that registers the function.
+        The decorator that registers the function.  The eight figures that moved to ``pyxtviz``
+        are registered as deprecated aliases of it (see :mod:`pyxtpanel.plot._migrated`).
     """
-    return KINDS.register(name, spec)
+    register = KINDS.register(name, spec)
+
+    def decorator(func: F) -> F:
+        moved = name.lower() in _migrated.MIGRATED
+        return register(_migrated.alias(name.lower(), func) if moved else func)
+
+    return decorator
 
 
 def _resolve(kind: str, lang: Lang | None) -> Callable[..., Any]:

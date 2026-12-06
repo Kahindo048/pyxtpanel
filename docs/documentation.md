@@ -351,7 +351,8 @@ print(report.summary().splitlines()[0])
 
 ## 6. Figures
 
-The figures need the extra `pyxtpanel[plot]` (matplotlib); nothing else in the package imports it.
+The figures need the extra `pyxtpanel[plot]` (matplotlib and `pyxtviz`); nothing else in the package
+imports matplotlib.
 `panel.plot(kind, **options)` returns a matplotlib `Figure` in one common style, in English or French
 (`lang=`, decimal comma in French), and the figure saves to PNG, PDF or SVG with `fig.savefig`.
 
@@ -365,6 +366,15 @@ The figures need the extra `pyxtpanel[plot]` (matplotlib); nothing else in the p
 | `"transition"` | heat map of the transition matrix | `variable`, `gaps`, `bins` |
 | `"attrition"` | units observed by period, entries, exits, Kaplan-Meier survival | |
 | `"balance_cost"` | share kept by minimum length and by window, largest block marked | |
+
+**These eight figures have moved to `pyxtviz`**, the companion package of 86 figures, under the same
+names and with the same arguments (`pip install pyxtviz`, or `pyxtpanel[plot]`, which installs it).
+Here they are deprecated aliases that will be removed in a later release. Each call warns
+(`DeprecationWarning`, in the language of `lang=`, pointing at your line) and says what to call
+instead, `pyxtviz.lines(panel, ...)` and so on. When `pyxtviz` is installed it draws the figure and
+the `Figure` is returned (the figure of its `Axes` for the figures that draw on a single one); when it
+is not, the code of this package draws as before, so that nothing breaks. Every other figure of
+`pyxtviz` is reached by `panel.plot(kind)` without a warning.
 
 ```python
 import matplotlib
@@ -751,7 +761,8 @@ pyxtviz = "pyxtviz.plugin:KINDS"
 
 The rules: nothing is looked up unless the kind asked for is not one of the package's own (so
 `import pyxtpanel` and the built-in figures never pay for it); the package's own kinds win over a
-plugin of the same name; between plugins, the entry point named first in alphabetical order wins; a
+plugin of the same name (the eight that moved to `pyxtviz` are aliases that hand the drawing
+over to the plugin named `pyxtviz`, and to nobody else); between plugins, the entry point named first in alphabetical order wins; a
 plugin that cannot be loaded never breaks the built-in figures, and raises a clear
 `PyxtpanelError` (in the language of the call) only when the kind asked for was found nowhere else.
 The call is checked against the signature of the function, as for the package's own kinds. An
