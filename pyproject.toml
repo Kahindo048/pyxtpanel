@@ -34,6 +34,13 @@ classifiers = [
 
 [project.optional-dependencies]
 plot = ["matplotlib>=3.7", "pyxtviz>=0.0.1"]
+docs = [
+    "sphinx>=8.1",
+    "pydata-sphinx-theme>=0.16",
+    "myst-parser>=4.0",
+    "sphinx-design>=0.6",
+    "sphinx-copybutton>=0.5",
+]
 dev = [
     "pytest>=8.0",
     "pytest-benchmark>=4.0",
@@ -50,7 +57,9 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/Kahindo048/pyxtpanel"
+Homepage = "https://kahindo048.github.io/pyxtpanel/"
+Documentation = "https://kahindo048.github.io/pyxtpanel/"
+Changelog = "https://github.com/Kahindo048/pyxtpanel/blob/main/CHANGELOG.md"
 Repository = "https://github.com/Kahindo048/pyxtpanel"
 
 [tool.setuptools.packages.find]
@@ -85,6 +94,7 @@ convention = "numpy"
 "tools/**" = ["D", "ANN", "E501", "E731", "PERF", "SIM115", "T201", "PLR"]
 "validation/**" = ["D", "ANN", "E501"]
 "examples/**" = ["D", "ANN"]
+"docs/website/conf.py" = ["D", "ANN"]
 "**/__init__.py" = ["D104"]
 
 [tool.ruff.format]

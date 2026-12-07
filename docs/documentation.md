@@ -31,7 +31,7 @@ Install the package (the figures need the optional extra):
 
 ```text
 pip install pyxtpanel            # numpy, pandas, scipy
-pip install "pyxtpanel[plot]"    # adds matplotlib for PanelData.plot
+pip install "pyxtpanel[plot]"    # adds matplotlib and pyxtviz for the figures
 ```
 
 The examples of this document use one simulated country-by-year panel. `full` is complete (24

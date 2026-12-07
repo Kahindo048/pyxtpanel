@@ -1,0 +1,31 @@
+/* Home page: a centred banner above the feature cards. */
+#pyxtpanel > h1 {
+  text-align: center;
+  font-size: 3rem;
+}
+
+.hero {
+  text-align: center;
+  padding: 0.5rem 0 1.5rem;
+}
+
+.hero p {
+  max-width: 40rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero p:first-child {
+  font-size: 1.6rem;
+  line-height: 1.35;
+}
+
+/* the two buttons side by side (each one is in its own paragraph) */
+.hero p:has(> .sd-btn) {
+  display: inline-block;
+  margin: 0.25rem 0.5rem;
+}
+
+.hero .sd-btn {
+  min-width: 11rem;
+}

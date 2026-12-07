@@ -17,6 +17,8 @@ pip install "pyxtpanel[plot]"    # adds matplotlib and pyxtviz for the figures
 
 Python 3.10 or later. Alpha (0.x): the API may change until 1.0.
 
+**Website:** <https://kahindo048.github.io/pyxtpanel/> (user guide, API reference, examples).
+
 ## A first panel
 
 ```python
@@ -71,6 +73,8 @@ part 9).
 
 ## Learn more
 
+* [Website](https://kahindo048.github.io/pyxtpanel/): the same content, page by page, with the API
+  reference and a search box.
 * [Documentation](https://github.com/Kahindo048/pyxtpanel/blob/main/docs/documentation.md): one
   reference document, from a first panel to the formulas; every Python example in it is run by the
   test suite.
