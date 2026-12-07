@@ -25,6 +25,15 @@ A new feature must also be named in its part of `docs/documentation.md` (the che
 
 `pre-commit install` runs `ruff`, `mypy` and `lint-imports` before each commit (`.pre-commit-config.yaml`; the tools of the active environment are used).
 
+## Website
+
+```text
+pip install -e ".[plot,docs]"
+python -m tools.website --serve    # build, then read it on http://127.0.0.1:8000
+```
+
+The site (<https://kahindo048.github.io/pyxtpanel/>) is generated: the guide from `docs/documentation.md`, the API reference from the package, the outputs by running the examples. Only the pages of `docs/website/` are written for it. `.github/workflows/docs.yml` builds it on every pull request and publishes it when `main` changes; a Sphinx warning fails the build.
+
 ## Continuous integration and releases
 
 GitHub Actions (`.github/workflows/ci.yml`) runs on every push to `main` and every pull request: ruff, mypy and import-linter, the generated files, the docstrings of the public API, the whole test suite on Linux and Windows with Python 3.10 to 3.13, with pandas 2.x and 3.x and with the oldest numpy, pandas and scipy the package promises (without matplotlib), the coverage gate (90 %), and the build of the wheel and sdist installed alone in a fresh environment. No Stata is needed: its results are frozen in `tests/golden/`. A release is a tag: see [docs/RELEASING.md](docs/RELEASING.md).
