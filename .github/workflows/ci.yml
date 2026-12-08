@@ -152,3 +152,19 @@ jobs:
           "$RUNNER_TEMP/clean/bin/python" -m pip install dist/*.whl
           cd "$RUNNER_TEMP"
           "$RUNNER_TEMP/clean/bin/python" -I "$GITHUB_WORKSPACE/tools/smoke_install.py"
+
+  success:
+    # The one check that the protection of `main` requires: green only if every job below is.
+    # `always()` because GitHub counts a skipped required check as passed.
+    name: CI success
+    if: always()
+    needs: [quality, test, pyxtviz, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Every job passed
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "results: $RESULTS"
+          for result in $RESULTS; do test "$result" = success; done
