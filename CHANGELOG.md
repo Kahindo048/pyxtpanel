@@ -7,6 +7,9 @@ All notable changes are recorded here. The project follows [Semantic Versioning]
 ### Added
 - Website, <https://kahindo048.github.io/pyxtpanel/>: user guide, API reference, examples with their output, figure gallery, Stata map and validation. It is built by `python -m tools.website` from `docs/documentation.md`, the package itself and the examples, so nothing is written twice; the extra `docs` installs what it needs. The workflow `Documentation` builds it on every pull request (a warning is an error) and publishes it on GitHub Pages when `main` changes.
 
+### Changed
+- CI: a job `CI success`, green only when every blocking job of the CI is, so that the protection of `main` requires one check whatever the matrix of the tests.
+
 ## [0.0.5] - 2026-12-06
 
 ### Changed
